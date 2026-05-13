@@ -3,6 +3,11 @@ import type { OpenClawConfig } from "../../../config/types.openclaw.js";
 import { resolveQueueSettings } from "./settings.js";
 
 describe("resolveQueueSettings", () => {
+  const baseSessionEntry = {
+    sessionId: "test-session",
+    updatedAt: 0,
+  };
+
   it("defaults inbound channels to steering settings", () => {
     expect(resolveQueueSettings({ cfg: {} as OpenClawConfig })).toEqual({
       mode: "steer",
@@ -97,19 +102,19 @@ describe("resolveQueueSettings", () => {
     expect(
       resolveQueueSettings({
         cfg: {} as OpenClawConfig,
-        sessionEntry: { queueMode: "queue" as never },
+        sessionEntry: { ...baseSessionEntry, queueMode: "queue" as never },
       }).mode,
     ).toBe("steer");
     expect(
       resolveQueueSettings({
         cfg: {} as OpenClawConfig,
-        sessionEntry: { queueMode: "steer-backlog" as never },
+        sessionEntry: { ...baseSessionEntry, queueMode: "steer-backlog" as never },
       }).mode,
     ).toBe("followup");
     expect(
       resolveQueueSettings({
         cfg: {} as OpenClawConfig,
-        sessionEntry: { queueMode: "steer+backlog" as never },
+        sessionEntry: { ...baseSessionEntry, queueMode: "steer+backlog" as never },
       }).mode,
     ).toBe("followup");
   });
